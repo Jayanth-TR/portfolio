@@ -23,6 +23,7 @@ import { createProjectList, initProjectList } from './admin/projectList.js';
 import { createProjectForm, initProjectForm } from './admin/projectForm.js';
 import { createSkillsManager, initSkillsManager } from './admin/skillsManager.js';
 import { createExperienceManager, initExperienceManager } from './admin/experienceManager.js';
+import { createProfileManager, initProfileManager } from './admin/profileManager.js';
 import { projectService } from './services/projectService.js';
 import { authService } from './services/authService.js';
 
@@ -174,6 +175,14 @@ async function renderAdmin(page, id = null) {
     const em = createExperienceManager();
     app.appendChild(em);
     initExperienceManager(navigate);
+    setTimeout(() => wireSidebarNav(navigate), 0);
+  }
+
+  else if (page === 'profile') {
+    document.title = 'Profile & Resume | Portfolio Admin';
+    const pm = createProfileManager();
+    app.appendChild(pm);
+    initProfileManager(navigate);
     setTimeout(() => wireSidebarNav(navigate), 0);
   }
 }

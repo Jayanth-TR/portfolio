@@ -11,6 +11,7 @@ export function createAdminSidebar(activePage = 'dashboard') {
     { id: 'add-project', icon: '➕', label: 'Add Project', page: 'add-project' },
     { id: 'skills', icon: '⚡', label: 'Skills', page: 'skills' },
     { id: 'experience', icon: '💼', label: 'Experience', page: 'experience' },
+    { id: 'profile', icon: '👤', label: 'Profile & Resume', page: 'profile' },
     { id: 'messages', icon: '💬', label: 'Messages', page: 'messages' },
   ];
 

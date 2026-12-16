@@ -1,3 +1,5 @@
+import { profileService } from '../services/profileService.js';
+
 /**
  * Home / Hero Section
  * - Editorial typography with masked word-reveal animation
@@ -391,6 +393,21 @@ export function createHome() {
 export function initHome() {
   const section = document.getElementById('home');
   if (!section) return;
+
+  // Hydrate dynamic profile settings (hero description, quote, resume)
+  profileService.getProfile().then((profile) => {
+    const subEl = section.querySelector('.hero-subtitle');
+    if (subEl && profile.heroSubtitle) subEl.textContent = profile.heroSubtitle;
+
+    const quoteEl = section.querySelector('.hero-statement-quote');
+    if (quoteEl && profile.aboutQuote) quoteEl.textContent = profile.aboutQuote;
+
+    const metaEl = section.querySelector('.hero-statement-meta');
+    if (metaEl && profile.aboutMetaQuote) metaEl.textContent = profile.aboutMetaQuote;
+
+    const resumeBtn = document.getElementById('hero-resume');
+    if (resumeBtn && profile.resumeUrl) resumeBtn.href = profile.resumeUrl;
+  }).catch(() => {});
 
   // 1. Focus ticker rotation (smooth crossfade)
   const focusTopics = [

@@ -1,3 +1,5 @@
+import { profileService } from '../services/profileService.js';
+
 export function createAbout() {
   const section = document.createElement('section');
   section.id = 'about';
@@ -90,7 +92,7 @@ export function createAbout() {
 
           <div class="about-actions">
             <a href="#projects" class="btn btn-primary btn-md">View Projects</a>
-            <a href="/jayanth-resume.pdf" download="Jayanth_TR_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-md">Download Resume</a>
+            <a href="/jayanth-resume.pdf" id="about-resume-btn" download="Jayanth_TR_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-md">Download Resume</a>
           </div>
         </div>
       </div>
@@ -317,6 +319,37 @@ export function createAbout() {
     }
   `;
   document.head.appendChild(style);
+
+  // Hydrate dynamic profile photo, resume, bio, and metadata
+  profileService.getProfile().then((profile) => {
+    const img = section.querySelector('.about-portrait-img');
+    const fallback = section.querySelector('.about-portrait-fallback');
+    if (img && profile.profilePhoto) {
+      img.style.display = 'block';
+      if (fallback) fallback.style.display = 'none';
+      img.src = profile.profilePhoto;
+    }
+
+    const resumeBtn = section.querySelector('#about-resume-btn');
+    if (resumeBtn && profile.resumeUrl) resumeBtn.href = profile.resumeUrl;
+
+    const bioPs = section.querySelectorAll('.about-bio p');
+    if (bioPs[0] && profile.aboutBio1) bioPs[0].textContent = profile.aboutBio1;
+    if (bioPs[1] && profile.aboutBio2) bioPs[1].textContent = profile.aboutBio2;
+
+    const metaValues = section.querySelectorAll('.about-meta-row dd');
+    if (metaValues[0] && profile.role) metaValues[0].textContent = profile.role;
+    if (metaValues[1] && profile.location) metaValues[1].textContent = profile.location;
+    if (metaValues[2] && profile.experience) metaValues[2].textContent = profile.experience;
+    if (metaValues[3] && profile.email) {
+      const a = metaValues[3].querySelector('a');
+      if (a) { a.href = `mailto:${profile.email}`; a.textContent = profile.email; }
+    }
+    if (metaValues[4] && profile.phone) {
+      const a = metaValues[4].querySelector('a');
+      if (a) { a.href = `tel:${profile.phone.replace(/\s+/g, '')}`; a.textContent = profile.phone; }
+    }
+  }).catch(() => {});
 
   return section;
 }

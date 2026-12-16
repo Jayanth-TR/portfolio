@@ -45,3 +45,41 @@ export async function uploadImageFile(file) {
     reader.readAsDataURL(file);
   });
 }
+
+/**
+ * Upload a resume PDF to Supabase Storage ('portfolio-images') or fallback to Data URL
+ */
+export async function uploadResumeFile(file) {
+  if (!file) return null;
+
+  try {
+    const ext = file.name.split('.').pop() || 'pdf';
+    const fileName = `resume-${Date.now()}.${ext}`;
+
+    const { error } = await supabase.storage
+      .from('portfolio-images')
+      .upload(fileName, file, {
+        cacheControl: '3600',
+        contentType: file.type || 'application/pdf',
+        upsert: true,
+      });
+
+    if (!error) {
+      const { data: urlData } = supabase.storage
+        .from('portfolio-images')
+        .getPublicUrl(fileName);
+      if (urlData?.publicUrl) {
+        return urlData.publicUrl;
+      }
+    }
+  } catch {
+    // Storage bucket unavailable — fallback to Data URL
+  }
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (err) => reject(err);
+    reader.readAsDataURL(file);
+  });
+}
