@@ -95,9 +95,9 @@ export function createProjects() {
       max-height: 100vh;
       overflow: hidden;
       display: flex;
-      align-items: center;
-      padding-top: var(--nav-height);
-      padding-bottom: var(--space-4);
+      align-items: stretch;
+      padding-top: calc(var(--nav-height) + var(--space-3));
+      padding-bottom: var(--space-3);
       box-sizing: border-box;
       position: relative;
     }
@@ -105,10 +105,10 @@ export function createProjects() {
     .projects-shell {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: var(--space-5);
+      justify-content: space-between;
+      gap: var(--space-3);
       height: 100%;
-      max-height: calc(100vh - var(--nav-height) - var(--space-6));
+      max-width: 1240px;
       width: 100%;
     }
 
@@ -208,25 +208,55 @@ export function createProjects() {
       height: 100%;
     }
 
-    /* Frame each card cleanly inside 100vh as a crisp 2-column showcase on desktop */
+    /* Frame each card cleanly inside the exact remaining viewport height */
     .project-slide .project-card {
       width: 100%;
-      max-width: 960px;
-      max-height: calc(100vh - var(--nav-height) - 180px);
+      max-width: 1180px;
+      height: 100%;
+      max-height: 620px;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1.05fr 1.15fr;
       overflow: hidden;
     }
 
     .project-slide .project-card__image {
       height: 100%;
-      min-height: 280px;
-      max-height: calc(100vh - var(--nav-height) - 180px);
+      min-height: 0;
+      max-height: 100%;
     }
 
     .project-slide .project-card__body {
       overflow-y: auto;
       scrollbar-width: thin;
+      padding: var(--space-5) var(--space-6);
+      gap: var(--space-2);
+      justify-content: flex-start;
+    }
+
+    .project-slide .project-card__title {
+      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+      margin: 0;
+    }
+
+    .project-slide .project-card__desc {
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .project-slide .project-card__features {
+      gap: 3px;
+      font-size: var(--fs-xs);
+      margin: 0;
+    }
+
+    .project-slide .project-card__tech {
+      gap: 6px;
+    }
+
+    .project-slide .project-card__tech .badge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
     }
 
     .projects-dots {
@@ -289,13 +319,19 @@ export function createProjects() {
 
       .project-slide .project-card {
         grid-template-columns: 1fr;
-        max-height: calc(100vh - var(--nav-height) - 180px);
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
       }
 
       .project-slide .project-card__image {
-        height: 165px;
-        min-height: 165px;
-        max-height: 165px;
+        height: 190px;
+        min-height: 190px;
+        max-height: 190px;
+      }
+
+      .project-slide .project-card__body {
+        padding: var(--space-4);
       }
 
       .project-slide .project-card__features {
