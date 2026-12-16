@@ -28,6 +28,10 @@ import { authService } from './services/authService.js';
 
 const app = document.getElementById('app');
 
+// Apply persisted theme preference on boot
+const savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
 // ─── Public Portfolio ──────────────────────────────────────────────────────
 
 function renderPortfolio() {

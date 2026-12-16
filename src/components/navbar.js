@@ -68,6 +68,14 @@ export function createNavbar() {
         </ul>
 
         <div class="nav-actions">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
           <a href="#contact" class="btn btn-primary btn-sm nav-cta" id="nav-cta">Hire Me</a>
         </div>
       </div>
@@ -104,6 +112,15 @@ export function createNavbar() {
     #navbar.scrolled {
       background: rgba(8, 12, 20, 0.95);
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="light"] #navbar {
+      background: rgba(250, 249, 246, 0.88);
+    }
+
+    [data-theme="light"] #navbar.scrolled {
+      background: rgba(250, 249, 246, 0.96);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
     }
 
     .nav-container {
@@ -203,6 +220,31 @@ export function createNavbar() {
       gap: var(--space-3);
     }
 
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-glass-light);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--accent-blue);
+      border-color: var(--border-color-hover);
+    }
+
+    /* Dark mode shows sun icon (switch to light); Light mode shows moon icon (switch to dark) */
+    .theme-icon-moon { display: none; }
+    .theme-icon-sun { display: block; }
+    [data-theme="light"] .theme-icon-sun { display: none; }
+    [data-theme="light"] .theme-icon-moon { display: block; }
+
     /* ─── Mobile Floating Bottom Dock ──────────────────────── */
     .mobile-dock {
       display: none;
@@ -240,6 +282,12 @@ export function createNavbar() {
         width: min(calc(100% - 24px), 430px);
         justify-content: space-around;
         align-items: center;
+      }
+
+      [data-theme="light"] .mobile-dock {
+        background: rgba(250, 249, 246, 0.92);
+        border-color: rgba(217, 119, 6, 0.28);
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
       }
 
       .mobile-dock-item {
@@ -301,6 +349,18 @@ export function createNavbar() {
 }
 
 export function initNavbar() {
+  // Theme toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio_theme', next);
+      window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
+    });
+  }
+
   // Scroll effect on top navbar
   const navbar = document.getElementById('navbar');
   if (navbar) {

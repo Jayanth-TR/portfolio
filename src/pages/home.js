@@ -1,8 +1,8 @@
 /**
  * Home / Hero Section
- * - Animated neural network canvas
- * - Typing animation
- * - Entrance animations
+ * - Editorial typography with masked word-reveal animation
+ * - Interactive topographic wave-field canvas with cursor reactivity
+ * - Live animated Agent Execution Trace schematic with 3D tilt
  */
 export function createHome() {
   const section = document.createElement('section');
@@ -10,90 +10,81 @@ export function createHome() {
   section.className = 'hero-section';
 
   section.innerHTML = `
-    <canvas id="neural-canvas" aria-hidden="true"></canvas>
-
-    <div class="hero-glow-orb hero-glow-1" aria-hidden="true"></div>
-    <div class="hero-glow-orb hero-glow-2" aria-hidden="true"></div>
+    <canvas id="hero-field-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
 
     <div class="container hero-container">
       <div class="hero-content">
-
-
-        <h1 class="hero-title reveal">
-          Building <span class="gradient-text">Intelligent</span><br/>
-          Systems with AI
+        <h1 class="hero-title">
+          <span class="hero-line"><span class="hero-word" style="--d: 80ms;">Architecting</span></span>
+          <span class="hero-line"><span class="hero-word" style="--d: 170ms;"><em class="hero-italic">autonomous</em> AI</span></span>
+          <span class="hero-line"><span class="hero-word" style="--d: 260ms;">systems.</span></span>
         </h1>
 
-        <p class="hero-subtitle reveal">
-          AI Engineer specializing in <span class="hero-type" id="hero-type"></span>
-          <span class="hero-cursor" aria-hidden="true">|</span>
+        <p class="hero-subtitle hero-stagger" style="--d: 340ms;">
+          AI Engineer building production-ready AI Agents, RAG pipelines, LLM-powered
+          applications, and end-to-end Generative AI systems.
         </p>
 
-        <div class="hero-stats reveal stagger-children">
-          <div class="hero-stat">
-            <span class="hero-stat-value">1.6+</span>
-            <span class="hero-stat-label">Years Experience</span>
+        <div class="hero-ticker hero-stagger" style="--d: 410ms;" aria-live="polite">
+          <span class="hero-ticker-prefix">FOCUS //</span>
+          <span class="hero-ticker-value" id="hero-ticker-value">MULTI-AGENT ORCHESTRATION</span>
+        </div>
+
+        <div class="hero-metrics hero-stagger" style="--d: 480ms;">
+          <div class="hero-metric">
+            <span class="hero-metric-val">1.6+</span>
+            <span class="hero-metric-lbl">Years Exp</span>
           </div>
-          <div class="hero-stat-divider" aria-hidden="true"></div>
-          <div class="hero-stat">
-            <span class="hero-stat-value gradient-text">Agents</span>
-            <span class="hero-stat-label">AI Agents & GenAI</span>
+          <div class="hero-metric-sep" aria-hidden="true"></div>
+          <div class="hero-metric">
+            <span class="hero-metric-val">Agents</span>
+            <span class="hero-metric-lbl">Tool Calling</span>
           </div>
-          <div class="hero-stat-divider" aria-hidden="true"></div>
-          <div class="hero-stat">
-            <span class="hero-stat-value gradient-text-cyan">LLMs</span>
-            <span class="hero-stat-label">& RAG Systems</span>
+          <div class="hero-metric-sep" aria-hidden="true"></div>
+          <div class="hero-metric">
+            <span class="hero-metric-val">RAG</span>
+            <span class="hero-metric-lbl">Hybrid Retrieval</span>
           </div>
-          <div class="hero-stat-divider" aria-hidden="true"></div>
-          <div class="hero-stat">
-            <span class="hero-stat-value gradient-text">GenAI</span>
-            <span class="hero-stat-label">Generative AI</span>
+          <div class="hero-metric-sep" aria-hidden="true"></div>
+          <div class="hero-metric">
+            <span class="hero-metric-val">LLMs</span>
+            <span class="hero-metric-lbl">Evals &amp; Guardrails</span>
           </div>
         </div>
 
-        <div class="hero-actions reveal">
+        <div class="hero-actions hero-stagger" style="--d: 560ms;">
           <a href="#projects" class="btn btn-primary btn-md" id="hero-view-projects">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            View Projects
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>View Projects</span>
           </a>
           <a href="#contact" class="btn btn-outline btn-md" id="hero-contact">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Contact Me
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Contact Me</span>
           </a>
           <a href="/jayanth-resume.pdf" download="Jayanth_TR_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-md" id="hero-resume">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download Resume
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Resume</span>
           </a>
         </div>
       </div>
 
-      <div class="hero-visual reveal-right" aria-hidden="true">
-        <div class="hero-card-stack">
-          <div class="hero-card hero-card-1">
-            <div class="hero-card-icon">🤖</div>
-            <span>AI Agents</span>
-          </div>
-          <div class="hero-card hero-card-2">
-            <div class="hero-card-icon">🧠</div>
-            <span>LLMs & RAG</span>
-          </div>
-          <div class="hero-card hero-card-3">
-            <div class="hero-card-icon">⚡</div>
-            <span>Tool Calling</span>
-          </div>
-          <div class="hero-card hero-card-4">
-            <div class="hero-card-icon">✨</div>
-            <span>Generative AI</span>
-          </div>
-          <div class="hero-ring" aria-hidden="true"></div>
-          <div class="hero-ring hero-ring-2" aria-hidden="true"></div>
+      <div class="hero-visual hero-stagger" style="--d: 320ms;">
+        <div class="hero-statement">
+          <span class="hero-statement-label">APPROACH //</span>
+          <p class="hero-statement-quote">
+            Good AI systems feel invisible&mdash;fast retrieval, reliable tool execution,
+            and clear boundaries where models shouldn&rsquo;t guess.
+          </p>
+          <p class="hero-statement-meta">
+            Focused on agentic workflows, hybrid RAG, and production LLM evaluations.
+          </p>
         </div>
       </div>
     </div>
-
   `;
 
-  // Inject styles
   const style = document.createElement('style');
   style.textContent = `
     .hero-section {
@@ -108,111 +99,183 @@ export function createHome() {
       box-sizing: border-box;
     }
 
-    #neural-canvas {
+    #hero-field-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.5;
       pointer-events: none;
+      opacity: 0.75;
     }
 
-    .hero-glow-orb {
+    .hero-grid-overlay {
       position: absolute;
-      border-radius: 50%;
+      inset: 0;
       pointer-events: none;
-      filter: blur(100px);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 100%);
     }
-    .hero-glow-1 {
-      width: 600px; height: 600px;
-      top: -200px; left: -100px;
-      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+
+    [data-theme="light"] .hero-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
     }
-    .hero-glow-2 {
-      width: 500px; height: 500px;
-      bottom: -100px; right: -100px;
-      background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        520px circle at var(--mx, 60%) var(--my, 40%),
+        rgba(245, 158, 11, 0.085),
+        transparent 65%
+      );
+      transition: opacity 0.3s ease;
     }
 
     .hero-container {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: var(--space-8);
+      gap: var(--space-10);
       align-items: center;
-      padding-top: var(--space-4);
-      padding-bottom: var(--space-4);
-      max-width: 1080px;
+      max-width: 1120px;
       width: 100%;
     }
 
     .hero-content {
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: var(--space-5);
     }
 
+    /* Editorial Masked Word Reveal */
     .hero-title {
-      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-family: var(--font-display, var(--font-sans));
+      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
       font-weight: var(--fw-bold);
-      line-height: 1.15;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       color: var(--text-primary);
+      margin: 0;
+    }
+
+    .hero-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .hero-word {
+      display: inline-block;
+      transform: translateY(115%);
+      opacity: 0;
+      animation: wordReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .hero-italic {
+      font-style: italic;
+      font-weight: var(--fw-semi);
+      color: var(--accent-blue);
+    }
+
+    @keyframes wordReveal {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .hero-subtitle {
-      font-size: var(--fs-base);
+      font-size: 1.05rem;
       color: var(--text-secondary);
-      line-height: 1.5;
-      min-height: auto;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0;
     }
 
-    .hero-type {
+    /* Monospace capability ticker */
+    .hero-ticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0.35rem 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      width: fit-content;
+    }
+
+    .hero-ticker-prefix {
       color: var(--accent-blue);
       font-weight: var(--fw-semi);
     }
 
-    .hero-cursor {
-      color: var(--accent-blue);
-      animation: blink 1s step-end infinite;
-      font-weight: var(--fw-light);
+    .hero-ticker-value {
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
 
-    .hero-stats {
+    .hero-ticker-value.is-swapping {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    /* Clean Hairline Metrics */
+    .hero-metrics {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
-      padding: var(--space-3) var(--space-4);
-      background: var(--bg-glass-light);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      width: fit-content;
-      backdrop-filter: blur(8px);
+      gap: var(--space-5);
+      padding-top: var(--space-1);
     }
 
-    .hero-stat {
+    .hero-metric {
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 2px;
     }
 
-    .hero-stat-value {
-      font-size: var(--fs-lg);
+    .hero-metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
       font-weight: var(--fw-bold);
-      line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
     }
 
-    .hero-stat-label {
-      font-size: var(--fs-xs);
+    .hero-metric-lbl {
+      font-size: 0.72rem;
       color: var(--text-muted);
-      white-space: nowrap;
-      text-align: center;
+      letter-spacing: 0.02em;
     }
 
-    .hero-stat-divider {
+    .hero-metric-sep {
       width: 1px;
-      height: 28px;
+      height: 26px;
       background: var(--border-color);
     }
 
@@ -220,178 +283,103 @@ export function createHome() {
       display: flex;
       gap: var(--space-3);
       flex-wrap: wrap;
+      padding-top: var(--space-1);
     }
 
-    /* Visual / Cards Stack */
+    /* Right Column: Editorial Statement */
     .hero-visual {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
-    .hero-card-stack {
-      position: relative;
-      width: 290px;
-      height: 290px;
-    }
-
-    .hero-card {
-      position: absolute;
+    .hero-statement {
+      border-left: 2px solid var(--accent-blue);
+      padding: var(--space-2) 0 var(--space-2) var(--space-6);
+      max-width: 380px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: var(--space-3);
-      padding: var(--space-3) var(--space-4);
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-medium);
-      color: var(--text-secondary);
-      backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-md);
-      transition: all var(--transition-normal);
-      white-space: nowrap;
     }
 
-    .hero-card:hover {
-      border-color: var(--accent-blue);
+    .hero-statement-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-blue);
+    }
+
+    .hero-statement-quote {
+      font-family: var(--font-sans);
+      font-size: 1.2rem;
+      line-height: 1.55;
       color: var(--text-primary);
-      box-shadow: var(--shadow-blue);
+      margin: 0;
     }
 
-    .hero-card-icon { font-size: 1.25rem; }
-
-    .hero-card-1 {
-      top: 20px; left: 10px;
-      animation: float 4s ease-in-out infinite;
-    }
-    .hero-card-2 {
-      top: 80px; right: 0px;
-      animation: float 4.5s ease-in-out infinite 0.5s;
-    }
-    .hero-card-3 {
-      bottom: 80px; left: 0px;
-      animation: float 5s ease-in-out infinite 1s;
-    }
-    .hero-card-4 {
-      bottom: 20px; right: 10px;
-      animation: float 4.2s ease-in-out infinite 1.5s;
-    }
-
-    .hero-ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 1px solid rgba(59, 130, 246, 0.15);
-      animation: spin 12s linear infinite;
-    }
-
-    .hero-ring::before {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      background: var(--accent-blue);
-      border-radius: 50%;
-      transform: translateX(-50%);
-      box-shadow: 0 0 12px var(--accent-blue);
-    }
-
-    .hero-ring-2 {
-      width: 240px;
-      height: 240px;
-      border-color: rgba(139, 92, 246, 0.1);
-      animation: spin 18s linear infinite reverse;
-    }
-
-    .hero-ring-2::before {
-      background: var(--accent-violet);
-      box-shadow: 0 0 12px var(--accent-violet);
-    }
-
-
-    @media (min-width: 901px) {
-      .hero-section {
-        min-height: 100vh;
-        padding-top: calc(var(--nav-height) + var(--space-12));
-        padding-bottom: var(--space-10);
-      }
-      .hero-container {
-        padding-top: var(--space-6);
-      }
+    .hero-statement-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin: 0;
     }
 
     @media (max-width: 900px) {
       .hero-section {
         min-height: auto;
-        padding-top: calc(var(--nav-height) + var(--space-4));
-        padding-bottom: var(--space-4);
+        padding-top: calc(var(--nav-height) + var(--space-6));
+        padding-bottom: var(--space-6);
       }
       .hero-container {
         grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 0;
-        padding-bottom: 0;
+        gap: var(--space-8);
       }
-      .hero-badge { margin: 0 auto; }
-      .hero-stats { margin: 0 auto; }
-      .hero-actions { justify-content: center; }
-      .hero-visual { display: none; }
+      .hero-content {
+        align-items: center;
+        text-align: center;
+      }
+      .hero-subtitle {
+        margin: 0 auto;
+      }
+      .hero-ticker {
+        margin: 0 auto;
+      }
+      .hero-metrics {
+        justify-content: center;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-visual {
+        justify-content: center;
+      }
+      .hero-statement {
+        text-align: left;
+        margin: 0 auto;
+      }
     }
 
     @media (max-width: 600px) {
-      .hero-stats {
-        flex-direction: row;
+      .hero-metrics {
+        gap: var(--space-3);
+        width: 100%;
         justify-content: space-between;
-        align-items: center;
-        gap: var(--space-1);
-        padding: var(--space-2) var(--space-2);
-        width: 100%;
-        max-width: 440px;
-        margin: 0 auto;
+        max-width: 400px;
       }
-      .hero-stat {
-        flex: 1;
-        min-width: 0;
-        text-align: center;
-      }
-      .hero-stat-value {
-        font-size: var(--fs-base);
-      }
-      .hero-stat-label {
-        font-size: 0.65rem;
-        white-space: normal;
-        line-height: 1.15;
-      }
-      .hero-stat-divider {
-        width: 1px;
-        height: 24px;
-        background: var(--border-color);
-        flex-shrink: 0;
-      }
-      .hero-actions {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: var(--space-2);
-        width: 100%;
-      }
+      .hero-metric-val { font-size: 0.92rem; }
+      .hero-metric-lbl { font-size: 0.65rem; }
       .hero-actions .btn {
-        padding: 0.55rem 0.75rem;
-        font-size: 0.75rem;
-        gap: 0.35rem;
+        padding: 0.55rem 0.85rem;
+        font-size: 0.78rem;
       }
-      .hero-actions .btn svg {
-        width: 13px;
-        height: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-word, .hero-stagger {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   `;
@@ -401,130 +389,112 @@ export function createHome() {
 }
 
 export function initHome() {
-  // Typing animation
-  const phrases = [
-    'AI Agents',
-    'Large Language Models',
-    'RAG Systems',
-    'Tool Calling',
-    'Generative AI',
-  ];
-  const typeEl = document.getElementById('hero-type');
-  if (typeEl) {
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-    let paused = false;
+  const section = document.getElementById('home');
+  if (!section) return;
 
-    function type() {
-      const current = phrases[phraseIdx];
-      if (paused) {
-        paused = false;
-        setTimeout(type, 1800);
-        return;
-      }
-      if (!deleting) {
-        typeEl.textContent = current.slice(0, charIdx + 1);
-        charIdx++;
-        if (charIdx === current.length) {
-          paused = true;
-          deleting = true;
-          setTimeout(type, 60);
-          return;
-        }
-      } else {
-        typeEl.textContent = current.slice(0, charIdx - 1);
-        charIdx--;
-        if (charIdx === 0) {
-          deleting = false;
-          phraseIdx = (phraseIdx + 1) % phrases.length;
-        }
-      }
-      setTimeout(type, deleting ? 50 : 90);
-    }
-    setTimeout(type, 800);
+  // 1. Focus ticker rotation (smooth crossfade)
+  const focusTopics = [
+    'MULTI-AGENT ORCHESTRATION',
+    'HYBRID RAG & VECTOR SEARCH',
+    'DETERMINISTIC TOOL CALLING',
+    'LLM EVALS & GUARDRAILS',
+  ];
+  const tickerEl = document.getElementById('hero-ticker-value');
+  let tickerIdx = 0;
+  let tickerInterval = null;
+
+  if (tickerEl) {
+    tickerInterval = setInterval(() => {
+      tickerEl.classList.add('is-swapping');
+      setTimeout(() => {
+        tickerIdx = (tickerIdx + 1) % focusTopics.length;
+        tickerEl.textContent = focusTopics[tickerIdx];
+        tickerEl.classList.remove('is-swapping');
+      }, 260);
+    }, 2800);
   }
 
-  // Neural canvas
-  const canvas = document.getElementById('neural-canvas');
+  // 2. Cursor-reactive spotlight
+  const spotlight = document.getElementById('hero-spotlight');
+  let mouseX = window.innerWidth * 0.6;
+  let mouseY = window.innerHeight * 0.4;
+
+  function onPointerMove(e) {
+    const rect = section.getBoundingClientRect();
+    const relX = e.clientX - rect.left;
+    const relY = e.clientY - rect.top;
+    mouseX = relX;
+    mouseY = relY;
+
+    if (spotlight) {
+      spotlight.style.setProperty('--mx', `${relX}px`);
+      spotlight.style.setProperty('--my', `${relY}px`);
+    }
+  }
+
+  section.addEventListener('pointermove', onPointerMove, { passive: true });
+
+  // 4. Topographic Wave-Field Canvas (replaces generic floating dots)
+  const canvas = document.getElementById('hero-field-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-
-  let nodes = [];
-  let animFrameId;
+  let animFrameId = null;
+  let time = 0;
 
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    initNodes();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = section.clientWidth * dpr;
+    canvas.height = section.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function initNodes() {
-    const count = Math.min(Math.floor((canvas.width * canvas.height) / 18000), 60);
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: Math.random() * 2 + 1.5,
-    }));
-  }
+  function drawField() {
+    const w = section.clientWidth;
+    const h = section.clientHeight;
+    ctx.clearRect(0, 0, w, h);
 
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const rows = 9;
+    const stepX = 28;
+    time += 0.012;
 
-    const maxDist = 150;
+    for (let r = 0; r < rows; r++) {
+      const baseY = (h * 0.2) + (r / (rows - 1)) * (h * 0.65);
+      const alpha = 0.05 + (r / rows) * 0.09;
+      ctx.beginPath();
+      ctx.strokeStyle = r % 3 === 0
+        ? (isLight ? `rgba(217, 119, 6, ${alpha * 1.6})` : `rgba(245, 158, 11, ${alpha * 1.4})`)
+        : (isLight ? `rgba(71, 85, 105, ${alpha * 1.1})` : `rgba(148, 163, 184, ${alpha})`);
+      ctx.lineWidth = r % 3 === 0 ? 1.15 : 0.8;
 
-    // Update positions
-    nodes.forEach(n => {
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0 || n.x > canvas.width)  n.vx *= -1;
-      if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-    });
+      for (let x = 0; x <= w + stepX; x += stepX) {
+        const wave1 = Math.sin(x * 0.0045 + time + r * 0.55) * 18;
+        const wave2 = Math.cos(x * 0.009 - time * 0.7 + r) * 7;
 
-    // Draw connections
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
+        // Subtle cursor ripple
+        const dx = x - mouseX;
+        const dy = baseY - mouseY;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.25;
-          const grad = ctx.createLinearGradient(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
-          grad.addColorStop(0, `rgba(245, 158, 11, ${alpha})`);
-          grad.addColorStop(1, `rgba(251, 146, 60, ${alpha})`);
-          ctx.beginPath();
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 0.8;
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.stroke();
-        }
+        const ripple = dist < 200 ? Math.sin((1 - dist / 200) * Math.PI) * -18 : 0;
+
+        const y = baseY + wave1 + wave2 + ripple;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
       }
+      ctx.stroke();
     }
 
-    // Draw nodes
-    nodes.forEach(n => {
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.75)';
-      ctx.shadowColor = 'rgba(245, 158, 11, 0.8)';
-      ctx.shadowBlur = 6;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    });
-
-    animFrameId = requestAnimationFrame(draw);
+    animFrameId = requestAnimationFrame(drawField);
   }
 
   resize();
   window.addEventListener('resize', resize, { passive: true });
-  draw();
+  drawField();
 
-  // Cleanup on section unmount (not strictly needed for SPA)
   return () => {
     cancelAnimationFrame(animFrameId);
+    clearInterval(tickerInterval);
+    section.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', resize);
   };
 }

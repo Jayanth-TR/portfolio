@@ -4,105 +4,92 @@ export function createAbout() {
   section.className = 'section section-alt';
 
   section.innerHTML = `
-    <div class="container">
-      <div class="section-header text-center">
-        <div class="section-label reveal"><span class="dot"></span>About Me</div>
-        <h2 class="section-title reveal">The Engineer Behind <span>the Intelligence</span></h2>
-        <p class="section-subtitle reveal" style="margin:0 auto;">
-          Passionate about turning AI research into real-world products.
-        </p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-visual reveal-left">
-          <div class="about-avatar-wrapper">
-            <div class="about-avatar-glow"></div>
-            <div class="about-avatar">
-              <img
-                src="/profile.jpg"
-                alt="Jayanth T R — AI Engineer"
-                class="about-avatar-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="about-avatar-fallback">JTR</div>
-            </div>
-            <div class="about-avatar-badge">
-              <span>🤖</span>
-              <span>AI Engineer</span>
-            </div>
+    <div class="container about-container">
+      <div class="about-layout">
+        <!-- Left Column: Portrait & Metadata -->
+        <aside class="about-aside reveal-left">
+          <div class="about-portrait-frame">
+            <img
+              src="/profile.jpg"
+              alt="Jayanth T R — AI Engineer"
+              class="about-portrait-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="about-portrait-fallback">JTR</div>
           </div>
 
-          <div class="about-info-cards">
-            <div class="about-info-card">
-              <span class="about-info-icon">📍</span>
-              <div>
-                <div class="about-info-label">Location</div>
-                <div class="about-info-value">Bengaluru, India</div>
-              </div>
+          <dl class="about-meta-list">
+            <div class="about-meta-row">
+              <dt>Role</dt>
+              <dd>AI Engineer</dd>
             </div>
-            <div class="about-info-card">
-              <span class="about-info-icon">📧</span>
-              <div>
-                <div class="about-info-label">Email</div>
-                <div class="about-info-value">
-                  <a href="mailto:jayanthtr67@gmail.com">jayanthtr67@gmail.com</a>
-                </div>
-              </div>
+            <div class="about-meta-row">
+              <dt>Location</dt>
+              <dd>Bengaluru, India</dd>
             </div>
-            <div class="about-info-card">
-              <span class="about-info-icon">📱</span>
-              <div>
-                <div class="about-info-label">Phone</div>
-                <div class="about-info-value">+91 93421 60653</div>
-              </div>
+            <div class="about-meta-row">
+              <dt>Experience</dt>
+              <dd>1.6+ Years</dd>
             </div>
-          </div>
-        </div>
+            <div class="about-meta-row">
+              <dt>Email</dt>
+              <dd><a href="mailto:jayanthtr67@gmail.com">jayanthtr67@gmail.com</a></dd>
+            </div>
+            <div class="about-meta-row">
+              <dt>Phone</dt>
+              <dd><a href="tel:+919342160653">+91 93421 60653</a></dd>
+            </div>
+          </dl>
+        </aside>
 
-        <div class="about-content reveal-right">
-          <div class="about-text">
+        <!-- Right Column: Editorial Bio & Core Capabilities -->
+        <div class="about-main reveal-right">
+          <div class="about-header">
+            <div class="section-label"><span class="dot"></span>About</div>
+            <h2 class="about-heading">
+              Turning AI research into <span>reliable systems.</span>
+            </h2>
+          </div>
+
+          <div class="about-bio">
             <p>
-              I'm <strong>Jayanth T R</strong>, an AI Engineer based in Bengaluru, India, with over
-              <strong>1.6+ years of hands-on experience</strong> building production-ready AI systems and applications.
+              I'm <strong>Jayanth T R</strong>, an AI Engineer based in Bengaluru with
+              <strong>1.6+ years of hands-on experience</strong> building production AI applications
+              from prototype to deployment.
             </p>
             <p>
-              Specializing in <strong>AI Agents and Generative AI</strong> — building LLM-based systems capable of dynamically selecting and invoking tools based on user intent. Experienced with <strong>RAG, Prompt Engineering, and LLM integrations</strong> using <strong>Python, FastAPI</strong>, and modern AI APIs including <strong>OpenAI, Google Gemini, and Hugging Face</strong>. Also working with ChromaDB vector search, AWS cloud deployment, and Docker.
+              My work focuses on <strong>AI Agents</strong>, <strong>Advanced RAG</strong>, and
+              <strong>Prompt Engineering</strong>—designing systems that dynamically select tools,
+              combine dense semantic search with sparse keyword matching via <strong>Hybrid Search</strong>,
+              and ground LLM responses using <strong>ChromaDB</strong>, <strong>Python</strong>, and <strong>FastAPI</strong>.
             </p>
           </div>
 
-          <div class="about-highlights reveal stagger-children">
-            <div class="about-highlight">
-              <div class="about-highlight-icon">🤖</div>
-              <div>
-                <strong>AI Agents & Generative AI</strong>
-                <span>LLM-based AI agents, tool calling, function calling, dynamic tool selection</span>
-              </div>
+          <div class="about-pillars stagger-children">
+            <div class="about-pillar">
+              <span class="about-pillar-num">01</span>
+              <h3 class="about-pillar-title">AI Agents &amp; Tool Calling</h3>
+              <p class="about-pillar-desc">Dynamic tool selection, function calling, and multi-step agentic workflows.</p>
             </div>
-            <div class="about-highlight">
-              <div class="about-highlight-icon">🧠</div>
-              <div>
-                <strong>Generative AI & LLMs</strong>
-                <span>RAG, prompt engineering, AI-powered workflow automation</span>
-              </div>
+            <div class="about-pillar">
+              <span class="about-pillar-num">02</span>
+              <h3 class="about-pillar-title">Advanced RAG &amp; Hybrid Search</h3>
+              <p class="about-pillar-desc">Dense + BM25 hybrid retrieval, re-ranking, chunking strategies, and ChromaDB vector search.</p>
             </div>
-            <div class="about-highlight">
-              <div class="about-highlight-icon">🔌</div>
-              <div>
-                <strong>AI API Integration</strong>
-                <span>OpenAI, Google Gemini, Hugging Face ecosystems</span>
-              </div>
+            <div class="about-pillar">
+              <span class="about-pillar-num">03</span>
+              <h3 class="about-pillar-title">Prompt Engineering</h3>
+              <p class="about-pillar-desc">Structured outputs, few-shot &amp; chain-of-thought prompting, and reliable guardrails.</p>
             </div>
-            <div class="about-highlight">
-              <div class="about-highlight-icon">⚡</div>
-              <div>
-                <strong>Backend & Deployment</strong>
-                <span>FastAPI, Python, Docker, AWS</span>
-              </div>
+            <div class="about-pillar">
+              <span class="about-pillar-num">04</span>
+              <h3 class="about-pillar-title">LLM Ecosystems &amp; APIs</h3>
+              <p class="about-pillar-desc">Production integrations with OpenAI, Google Gemini, Hugging Face, Python, and FastAPI.</p>
             </div>
           </div>
 
-          <div class="about-actions reveal">
-            <a href="#projects" class="btn btn-primary btn-md">View My Projects</a>
+          <div class="about-actions">
+            <a href="#projects" class="btn btn-primary btn-md">View Projects</a>
             <a href="/jayanth-resume.pdf" download="Jayanth_TR_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-md">Download Resume</a>
           </div>
         </div>
@@ -113,267 +100,220 @@ export function createAbout() {
   const style = document.createElement('style');
   style.textContent = `
     #about {
-      min-height: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-10) 0 var(--space-16) 0;
-      box-sizing: border-box;
+      padding: var(--space-20) 0;
+      position: relative;
     }
 
-    #about .container {
+    .about-container {
       max-width: 1080px;
     }
 
-    #about .section-header {
-      margin-bottom: var(--space-6);
-    }
-
-    #about .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-    }
-
-    .about-grid {
+    .about-layout {
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: var(--space-10);
-      align-items: center;
+      grid-template-columns: 300px 1fr;
+      gap: var(--space-12);
+      align-items: start;
     }
 
-    /* ── Photo Avatar ──────────────────────────────────── */
-    .about-avatar-wrapper {
-      position: relative;
+    /* ── Left Column: Portrait & Metadata ───────────────── */
+    .about-aside {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      margin-bottom: var(--space-3);
+      gap: var(--space-6);
     }
 
-    /* Outer glow pulse */
-    .about-avatar-glow {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,158,11,0.18) 0%, transparent 70%);
-      animation: aboutGlowPulse 3s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes aboutGlowPulse {
-      0%, 100% { transform: scale(1);   opacity: 0.6; }
-      50%       { transform: scale(1.12); opacity: 1; }
-    }
-
-    /* Photo circle */
-    .about-avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
+    .about-portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
       position: relative;
-      z-index: 1;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-      animation: aboutImgFloat 5s ease-in-out infinite;
     }
 
-    @keyframes aboutImgFloat {
-      0%, 100% { transform: translateY(0);   }
-      50%       { transform: translateY(-6px); }
-    }
-
-    .about-avatar-img {
+    .about-portrait-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
-      border-radius: 50%;
-      transition: transform 0.5s ease;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .about-avatar:hover .about-avatar-img {
-      transform: scale(1.06);
+    .about-portrait-frame:hover .about-portrait-img {
+      transform: scale(1.03);
     }
 
-    /* Fallback initials (hidden when photo loads) */
-    .about-avatar-fallback {
+    .about-portrait-fallback {
       display: none;
       width: 100%;
       height: 100%;
       align-items: center;
       justify-content: center;
-      background: var(--gradient-primary);
-      font-size: 1.85rem;
-      font-weight: var(--fw-black);
-      color: #080c14;
-      letter-spacing: -0.02em;
-      font-family: var(--font-mono);
-    }
-
-    .about-avatar-badge {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
       background: var(--bg-card);
-      border: 1px solid var(--border-color-hover);
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radius-sm);
-      font-size: var(--fs-xs);
-      font-weight: var(--fw-semi);
-      color: var(--text-primary);
-      white-space: nowrap;
-      box-shadow: var(--shadow-md);
-      z-index: 2;
+      font-family: var(--font-display, var(--font-sans));
+      font-size: 2.5rem;
+      font-weight: var(--fw-bold);
+      color: var(--accent-blue);
+      letter-spacing: 0.04em;
     }
 
-    .about-info-cards {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      margin-top: var(--space-5);
-      width: 100%;
+    .about-meta-list {
+      margin: 0;
+      border-top: 1px solid var(--border-color);
     }
 
-    .about-info-card {
+    .about-meta-row {
       display: flex;
-      align-items: center;
+      justify-content: space-between;
+      align-items: baseline;
       gap: var(--space-3);
-      padding: var(--space-2) var(--space-3);
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      transition: all var(--transition-fast);
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: var(--fs-xs);
     }
 
-    .about-info-card:hover {
-      border-color: var(--border-color-hover);
-      transform: translateX(4px);
-    }
-
-    .about-info-icon { font-size: 1rem; }
-
-    .about-info-label {
-      font-size: 0.7rem;
-      color: var(--text-muted);
+    .about-meta-row dt {
+      font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
 
-    .about-info-value {
-      font-size: var(--fs-xs);
-      font-weight: var(--fw-medium);
+    .about-meta-row dd {
+      margin: 0;
       color: var(--text-primary);
+      font-weight: var(--fw-medium);
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .about-info-value a {
-      color: var(--accent-blue);
+    .about-meta-row dd a {
+      color: var(--text-primary);
+      text-decoration: none;
       transition: color var(--transition-fast);
     }
-    .about-info-value a:hover { color: var(--text-primary); }
 
-    /* Content */
-    .about-content {
+    .about-meta-row dd a:hover {
+      color: var(--accent-blue);
+    }
+
+    /* ── Right Column: Editorial Bio & Pillars ──────────── */
+    .about-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .about-header .section-label {
+      margin-bottom: var(--space-2);
+    }
+
+    .about-heading {
+      font-family: var(--font-display, var(--font-sans));
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .about-heading span {
+      color: var(--accent-blue);
+    }
+
+    .about-bio {
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
     }
 
-    .about-text {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .about-text p {
-      font-size: var(--fs-sm);
+    .about-bio p {
+      font-size: var(--fs-base);
+      line-height: 1.75;
       color: var(--text-secondary);
-      line-height: 1.6;
+      margin: 0;
     }
 
-    .about-text strong {
+    .about-bio strong {
       color: var(--text-primary);
       font-weight: var(--fw-semi);
     }
 
-    .about-highlights {
+    /* 2x2 Hairline Capability Grid */
+    .about-pillars {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-2);
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6) var(--space-8);
+      padding-top: var(--space-2);
     }
 
-    .about-highlight {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-3);
-      padding: var(--space-3);
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      transition: all var(--transition-normal);
-    }
-
-    .about-highlight:hover {
-      border-color: var(--accent-blue);
-      box-shadow: 0 4px 20px var(--accent-blue-glow-sm);
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .about-highlight-icon { font-size: 1.15rem; flex-shrink: 0; }
-
-    .about-highlight div {
+    .about-pillar {
+      border-top: 1px solid var(--border-color);
+      padding-top: var(--space-4);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--space-1);
+      transition: border-color var(--transition-fast);
     }
 
-    .about-highlight strong {
-      font-size: var(--fs-xs);
+    .about-pillar:hover {
+      border-top-color: var(--accent-blue);
+    }
+
+    .about-pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-blue);
+      letter-spacing: 0.1em;
+    }
+
+    .about-pillar-title {
+      font-family: var(--font-display, var(--font-sans));
+      font-size: var(--fs-base);
       font-weight: var(--fw-semi);
       color: var(--text-primary);
+      margin: 0;
     }
 
-    .about-highlight span {
-      font-size: 0.7rem;
+    .about-pillar-desc {
+      font-size: var(--fs-sm);
+      line-height: 1.55;
       color: var(--text-muted);
-      line-height: 1.3;
+      margin: 0;
     }
 
     .about-actions {
       display: flex;
       gap: var(--space-3);
-      margin-top: var(--space-1);
+      flex-wrap: wrap;
+      padding-top: var(--space-2);
     }
 
     @media (max-width: 900px) {
-      #about {
-        min-height: auto;
-        padding: var(--space-6) 0 var(--space-12) 0;
-      }
-      .about-grid {
+      .about-layout {
         grid-template-columns: 1fr;
+        gap: var(--space-8);
       }
-      .about-visual {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: var(--space-6);
-        align-items: start;
+      .about-aside {
+        max-width: 340px;
+        margin: 0 auto;
+        width: 100%;
       }
-      .about-avatar-wrapper { margin-bottom: 0; }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 600px) {
       #about {
-        padding: var(--space-4) 0 var(--space-10) 0;
+        padding: var(--space-12) 0;
       }
-      .about-visual { grid-template-columns: 1fr; }
-      .about-highlights { grid-template-columns: 1fr; }
-      .about-actions { flex-direction: column; }
+      .about-pillars {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+      }
     }
   `;
   document.head.appendChild(style);
